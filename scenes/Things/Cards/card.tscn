@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c2nfwww0rtwko"]
+
+[ext_resource type="Texture2D" uid="uid://yomac6u1tbdy" path="res://assets/Cards/cards_piper.png" id="1_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://j0qdw5ly7igo" path="res://assets/Cards/cards_char1.png" id="1_d81rb"]
+[ext_resource type="Script" uid="uid://bjv5qrojla167" path="res://scripts/card.gd" id="3_7akgm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy11y"]
+atlas = ExtResource("1_6u4wf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u4wf"]
+atlas = ExtResource("1_d81rb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktuci"]
+atlas = ExtResource("1_d81rb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ligt"]
+atlas = ExtResource("1_6u4wf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kg30u"]
+atlas = ExtResource("1_d81rb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sy11y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sy11y")
+}],
+"loop": true,
+"name": &"heal_card",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u4wf")
+}],
+"loop": true,
+"name": &"knowlage_card",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktuci")
+}],
+"loop": true,
+"name": &"shield_card",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ligt")
+}],
+"loop": true,
+"name": &"summon_card",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kg30u")
+}],
+"loop": true,
+"name": &"sword_card",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7akgm"]
+size = Vector2(20, 30)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1619281745]
+input_pickable = true
+script = ExtResource("3_7akgm")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1714061305]
+sprite_frames = SubResource("SpriteFrames_sy11y")
+animation = &"heal_card"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2142114882]
+shape = SubResource("RectangleShape2D_7akgm")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

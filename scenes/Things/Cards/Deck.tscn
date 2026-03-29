@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cg8vbsxll2ea7"]
+
+[ext_resource type="Script" uid="uid://bodno3fbm6t48" path="res://scripts/deck.gd" id="1_v6oqt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6oqt"]
+size = Vector2(36, 45)
+
+[node name="Deck" type="Node2D" unique_id=1314627933]
+script = ExtResource("1_v6oqt")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=258630529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2069594500]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_v6oqt")

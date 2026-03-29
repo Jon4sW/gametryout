@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6qokuc0pt34o"]
+
+[ext_resource type="Script" uid="uid://dkt3mvro2ulb1" path="res://scripts/hand_zone.gd" id="1_r667s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r667s"]
+size = Vector2(219, 42)
+
+[node name="HandZone" type="Area2D" unique_id=1765643368]
+script = ExtResource("1_r667s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=186251929]
+shape = SubResource("RectangleShape2D_r667s")

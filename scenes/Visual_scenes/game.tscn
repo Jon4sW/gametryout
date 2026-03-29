@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bow1wfhiwl8r1"]
+
+[ext_resource type="PackedScene" uid="uid://c2nfwww0rtwko" path="res://scenes/Things/Cards/card.tscn" id="1_k02si"]
+[ext_resource type="Script" uid="uid://bjpl8yy3oq0lx" path="res://scripts/game_manager.gd" id="1_ob01v"]
+[ext_resource type="PackedScene" uid="uid://b6qokuc0pt34o" path="res://scenes/Things/Cards/Hand_zone.tscn" id="3_lvo8n"]
+[ext_resource type="PackedScene" uid="uid://cg8vbsxll2ea7" path="res://scenes/Things/Cards/Deck.tscn" id="4_51a2o"]
+
+[node name="Game" type="Node2D" unique_id=1677513901]
+script = ExtResource("1_ob01v")
+
+[node name="CharacterBody2D" parent="." unique_id=1314498937 instance=ExtResource("1_k02si")]
+position = Vector2(15, 32)
+
+[node name="CharacterBody2D2" parent="." unique_id=2061417632 instance=ExtResource("1_k02si")]
+position = Vector2(54, 33)
+
+[node name="HandZone" parent="." unique_id=1122793791 instance=ExtResource("3_lvo8n")]
+position = Vector2(150, 122)
+
+[node name="Deck" parent="." unique_id=1314627933 instance=ExtResource("4_51a2o")]
+position = Vector2(17, 121)
+
+[node name="Button" type="Button" parent="." unique_id=1625558627]
+offset_left = 1.0
+offset_top = 59.0
+offset_right = 50.0
+offset_bottom = 90.0
+text = "Draw"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
